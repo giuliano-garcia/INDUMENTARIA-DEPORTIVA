@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# STEPS
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Tienda de indumentaria deportiva construida con React, TypeScript, Vite y Tailwind CSS.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Copiá `.env.example` a `.env.local` para configurar el origen de datos. La tienda usa mocks por defecto:
+
+- `VITE_DATA_SOURCE=mock`: catálogo local de demostración.
+- `VITE_DATA_SOURCE=api`: API HTTP configurada en `VITE_API_BASE_URL`.
+
+La API debe exponer `GET /products`, `GET /products/:id` y `GET /categories`. El catálogo acepta filtros `category`, `featured`, `onSale` y `search` en `GET /products`. Las imágenes de productos son URLs recibidas con cada producto; no se guardan fotos ficticias en los mocks.
+
+## Verificaciones
+
+```sh
+npm run build
+npm run lint
+```

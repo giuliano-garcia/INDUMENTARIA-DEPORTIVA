@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
-import ProductCard from "../../components/ProductCard/ProductCard";
+import ProductCard, {
+  sportProducts,
+} from "../../components/ProductCard/ProductCard";
 import SearchBar from "../../components/SearchBar/SearchBar";
 import useCart from "../../hooks/useCart";
 import { useCategories } from "../../hooks/useCategories";
@@ -80,15 +82,34 @@ function Home() {
   const { addItem, quantityOf } = useCart();
   const { categories, error: categoriesError } = useCategories();
   const {
-    products: filteredProducts,
+    products: remoteProducts,
     isLoading: productsLoading,
     error: productsError,
   } = useProducts({ category: category || undefined, search: search || undefined });
-  const {
-    products: offerProducts,
-    isLoading: offersLoading,
-    error: offersError,
-  } = useProducts({ onSale: true });
+
+  const catalogProducts = useMemo(() => {
+    const mergedById = new Map(
+      [...sportProducts, ...remoteProducts].map((product) => [product.id, product])
+    );
+    const normalizedSearch = search.trim().toLowerCase();
+
+    return Array.from(mergedById.values()).filter((product) => {
+      const matchesCategory =
+        !category ||
+        category === "Todas" ||
+        product.category.name === category ||
+        product.category.id === category;
+
+      const matchesSearch =
+        !normalizedSearch ||
+        product.name.toLowerCase().includes(normalizedSearch) ||
+        product.description.toLowerCase().includes(normalizedSearch) ||
+        (product.brand?.toLowerCase().includes(normalizedSearch) ?? false);
+
+      return matchesCategory && matchesSearch;
+    })
+    .slice(0, 16);
+  }, [remoteProducts, category, search]);
 
   return (
     <main className="min-h-screen overflow-hidden bg-stride-black text-stride-bone">
@@ -284,17 +305,17 @@ function Home() {
             </p>
           )}
 
-          {productsLoading ? (
+          {productsLoading && catalogProducts.length === 0 ? (
             <p className="mt-8 border border-white/10 py-12 text-center text-sm text-stride-gray">
               Cargando productos...
             </p>
-          ) : productsError ? (
+          ) : productsError && catalogProducts.length === 0 ? (
             <p className="mt-8 border border-red-300/20 py-12 text-center text-sm text-red-200" role="alert">
               No se pudieron cargar los productos: {productsError}
             </p>
-          ) : filteredProducts.length > 0 ? (
+          ) : catalogProducts.length > 0 ? (
             <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
-              {filteredProducts.map((product) => (
+              {catalogProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   onAddToCart={addItem}
@@ -360,61 +381,6 @@ function Home() {
         <span className="absolute bottom-6 right-7 text-[8px] font-semibold uppercase tracking-[0.2em] text-stride-bone/55">
           STEPS / 2026
         </span>
-      </section>
-
-      <section
-        aria-labelledby="offers-title"
-        className="mx-auto max-w-[1440px] scroll-mt-20 px-6 py-14 sm:px-10 sm:py-20 lg:px-14"
-        id="ofertas"
-      >
-        <div className="relative overflow-hidden border border-stride-lime/25 bg-stride-dark px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
-          <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-            <div>
-              <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.23em] text-stride-lime">
-                Selección con precio especial
-              </p>
-              <h2
-                className="text-2xl font-semibold tracking-[-0.05em] sm:text-3xl"
-                id="offers-title"
-              >
-                Ofertas STEPS
-              </h2>
-              <p className="mt-2 text-xs text-stride-gray">
-                Prendas seleccionadas con precio especial.
-              </p>
-            </div>
-            <a
-              className="inline-flex min-h-11 w-fit items-center gap-3 border border-stride-bone/25 px-5 text-[9px] font-semibold uppercase tracking-[0.15em] text-stride-bone transition hover:border-stride-lime hover:text-stride-lime active:scale-[0.98]"
-              href="#tienda"
-            >
-              Explorar tienda <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          {offersLoading ? (
-            <p className="mt-7 border-t border-white/10 pt-5 text-xs text-stride-gray">
-              Buscando ofertas...
-            </p>
-          ) : offersError ? (
-            <p className="mt-7 border-t border-red-300/20 pt-5 text-xs text-red-200" role="alert">
-              No se pudieron cargar las ofertas: {offersError}
-            </p>
-          ) : offerProducts.length > 0 ? (
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-9 border-t border-white/10 pt-7 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
-              {offerProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  onAddToCart={addItem}
-                  product={product}
-                  quantityInCart={quantityOf(product.id)}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="mt-7 border-t border-white/10 pt-5 text-xs text-stride-gray">
-              No hay ofertas activas por el momento.
-            </p>
-          )}
-        </div>
       </section>
 
       <section className="border-y border-white/[0.08] bg-stride-dark/35">

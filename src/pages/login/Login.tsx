@@ -88,7 +88,7 @@ function Login() {
       }
 
       saveSession(result.user, rememberMe);
-      navigate("/", { replace: true });
+      navigate(result.user.role === "admin" ? "/admin" : "/", { replace: true });
     } catch (error) {
       setFormMessageType("error");
       setFormMessage(
@@ -331,6 +331,15 @@ function Login() {
               </svg>
             </button>
           </form>
+
+          <div className="mt-8 border border-white/10 bg-stride-dark/60 p-4">
+            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-stride-lime">Accesos de demostración</p>
+            <p className="mt-3 text-[11px] text-stride-gray">Administrador: <span className="text-stride-bone">admin@steps.com</span></p>
+            <p className="mt-1 text-[11px] text-stride-gray">Contraseña: <span className="text-stride-bone">Admin123!</span></p>
+            <div className="my-3 border-t border-white/10" />
+            <p className="text-[11px] text-stride-gray">Cliente: <span className="text-stride-bone">cliente@steps.com</span></p>
+            <p className="mt-1 text-[11px] text-stride-gray">Contraseña: <span className="text-stride-bone">Cliente123!</span></p>
+          </div>
 
           <p className="mt-7 text-center text-xs text-stride-gray">
             ¿Todavía no tenés cuenta?{" "}

@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import { getStoredProducts } from "../../service/products.service";
 import SearchBar from "../../components/SearchBar/SearchBar";
 import useCart from "../../hooks/useCart";
 import { useCategories } from "../../hooks/useCategories";
@@ -86,37 +85,7 @@ function Home() {
     error: productsError,
   } = useProducts({ category: category || undefined, search: search || undefined });
 
-  const catalogProducts = useMemo(() => {
-    const storedProducts = getStoredProducts();
-    const mergedById = new Map(
-      storedProducts.map((product) => [product.id, product])
-    );
-
-    for (const remote of remoteProducts) {
-      if (!mergedById.has(remote.id)) {
-        mergedById.set(remote.id, remote);
-      }
-    }
-
-    const normalizedSearch = search.trim().toLowerCase();
-
-    return Array.from(mergedById.values()).filter((product) => {
-      const matchesCategory =
-        !category ||
-        category === "Todas" ||
-        product.category.name === category ||
-        product.category.id === category;
-
-      const matchesSearch =
-        !normalizedSearch ||
-        product.name.toLowerCase().includes(normalizedSearch) ||
-        product.description.toLowerCase().includes(normalizedSearch) ||
-        (product.brand?.toLowerCase().includes(normalizedSearch) ?? false);
-
-      return matchesCategory && matchesSearch;
-    })
-    .slice(0, 16);
-  }, [remoteProducts, category, search]);
+  const catalogProducts = useMemo(() => remoteProducts, [remoteProducts]);
 
   return (
     <main className="min-h-screen overflow-hidden bg-stride-black text-stride-bone">
@@ -213,11 +182,10 @@ function Home() {
         <div className="grid gap-3 sm:auto-rows-[230px] sm:grid-cols-12 sm:gap-4">
           {categoryHighlights.map((item, index) => (
             <a
-              className={`group relative block min-h-[330px] overflow-hidden bg-stride-dark ${
-                index === 0
+              className={`group relative block min-h-[330px] overflow-hidden bg-stride-dark ${index === 0
                   ? "sm:col-span-7 sm:row-span-2 sm:min-h-[476px]"
                   : "sm:col-span-5 sm:min-h-[230px]"
-              }`}
+                }`}
               href="#tienda"
               key={item.name}
             >

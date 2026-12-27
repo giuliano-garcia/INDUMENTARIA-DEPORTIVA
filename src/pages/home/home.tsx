@@ -2,9 +2,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
-import ProductCard, {
-  sportProducts,
-} from "../../components/ProductCard/ProductCard";
+import ProductCard from "../../components/ProductCard/ProductCard";
+import { getStoredProducts } from "../../service/products.service";
 import SearchBar from "../../components/SearchBar/SearchBar";
 import useCart from "../../hooks/useCart";
 import { useCategories } from "../../hooks/useCategories";
@@ -88,9 +87,17 @@ function Home() {
   } = useProducts({ category: category || undefined, search: search || undefined });
 
   const catalogProducts = useMemo(() => {
+    const storedProducts = getStoredProducts();
     const mergedById = new Map(
-      [...sportProducts, ...remoteProducts].map((product) => [product.id, product])
+      storedProducts.map((product) => [product.id, product])
     );
+
+    for (const remote of remoteProducts) {
+      if (!mergedById.has(remote.id)) {
+        mergedById.set(remote.id, remote);
+      }
+    }
+
     const normalizedSearch = search.trim().toLowerCase();
 
     return Array.from(mergedById.values()).filter((product) => {

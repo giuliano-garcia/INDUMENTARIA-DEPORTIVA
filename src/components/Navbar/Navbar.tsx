@@ -78,6 +78,7 @@ function Navbar() {
     { label: "Tienda", to: "/#tienda" },
     { label: "Categorías", to: "/#categorias" },
     { label: "Ofertas", to: "/#ofertas" },
+    { label: "Nosotros", to: "/nosotros" },
   ];
 
   return (

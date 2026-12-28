@@ -14,6 +14,7 @@ import AccountPage from "./pages/store/AccountPage";
 import CartPage from "./pages/store/CartPage";
 import ProductDetailPage from "./pages/store/ProductDetailPage";
 import AdminPage from "./pages/panel-admin/admin";
+import Nosotros from "./pages/nosotros/nosotros";
 
 function ScrollToRouteTarget() {
   const { hash, pathname } = useLocation();
@@ -81,6 +82,7 @@ function App() {
           <Route path="/carrito" element={<CartPage />} />
           <Route path="/cuenta" element={<AccountPage />} />
           <Route path="*" element={<NotFoundPage />} />
+          <Route path="/nosotros" element={<Nosotros />} />
         </Routes>
       </CartProvider>
     </BrowserRouter>

@@ -1,7 +1,8 @@
-import { get } from "../api/client";
-import { mapProduct, type ProductDto } from "../api/product.mapper";
-import { mockProducts } from "../data/products.mock";
+import { sportProducts } from "../components/ProductCard/ProductCard";
 import type { Product, ProductId } from "../types/product";
+
+const STORAGE_KEY = "steps_products_v1";
+const DELETED_KEY = "steps_deleted_product_ids_v1";
 
 export interface ProductFilters {
   category?: string;
@@ -10,76 +11,144 @@ export interface ProductFilters {
   search?: string;
 }
 
-const useMockData = import.meta.env.VITE_DATA_SOURCE !== "api";
-
-function toQueryString(filters: ProductFilters): string {
-  const params = new URLSearchParams();
-  if (filters.category) params.set("category", filters.category);
-  if (filters.featured !== undefined) {
-    params.set("featured", String(filters.featured));
+function readIds(key: string): Set<ProductId> {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw) as ProductId[];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
   }
-  if (filters.onSale !== undefined) {
-    params.set("onSale", String(filters.onSale));
-  }
-  if (filters.search?.trim()) params.set("search", filters.search.trim());
-
-  const query = params.toString();
-  return query ? `?${query}` : "";
 }
 
-function filterMockProducts(filters: ProductFilters): Product[] {
-  const normalizedSearch = filters.search?.trim().toLocaleLowerCase("es") ?? "";
+function writeIds(key: string, ids: Set<ProductId>): void {
+  localStorage.setItem(key, JSON.stringify(Array.from(ids)));
+}
 
-  return mockProducts.filter((product) => {
+function readStoredMap(): Map<ProductId, Product> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return new Map();
+    const parsed = JSON.parse(raw) as Product[];
+    if (!Array.isArray(parsed)) return new Map();
+    return new Map(parsed.map((p) => [p.id, p]));
+  } catch {
+    return new Map();
+  }
+}
+
+function writeStoredMap(map: Map<ProductId, Product>): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(map.values())));
+}
+
+export function getStoredProducts(): Product[] {
+  const deletedIds = readIds(DELETED_KEY);
+  const storedMap = readStoredMap();
+
+  if (storedMap.size === 0 && !localStorage.getItem(STORAGE_KEY)) {
+    const initial = sportProducts.filter((p) => !deletedIds.has(p.id));
+    writeStoredMap(new Map(initial.map((p) => [p.id, p])));
+    return initial;
+  }
+
+  const merged = new Map<ProductId, Product>();
+  for (const product of sportProducts) {
+    if (!deletedIds.has(product.id)) {
+      merged.set(product.id, product);
+    }
+  }
+  for (const [id, product] of storedMap.entries()) {
+    if (!deletedIds.has(id)) {
+      merged.set(id, product);
+    }
+  }
+
+  return Array.from(merged.values());
+}
+
+export async function getProducts(
+  filters: ProductFilters = {}
+): Promise<Product[]> {
+  const { category, featured, onSale, search } = filters;
+  const products = getStoredProducts();
+  const normalizedCategory = category?.trim();
+  const normalizedSearch = search?.trim().toLowerCase();
+
+  return products.filter((product) => {
     const matchesCategory =
-      !filters.category || product.category.id === filters.category;
-    const matchesFeatured =
-      filters.featured === undefined || product.isFeatured === filters.featured;
-    const matchesSale =
-      filters.onSale === undefined || product.isOnSale === filters.onSale;
-    const searchableText = [
-      product.name,
-      product.description,
-      product.category.name,
-      product.brand ?? "",
-    ]
-      .join(" ")
-      .toLocaleLowerCase("es");
-    const matchesSearch =
-      !normalizedSearch || searchableText.includes(normalizedSearch);
+      !normalizedCategory ||
+      normalizedCategory === "Todas" ||
+      product.category.name === normalizedCategory ||
+      product.category.id === normalizedCategory;
 
-    return matchesCategory && matchesFeatured && matchesSale && matchesSearch;
+    const matchesFeatured =
+      featured === undefined || Boolean(product.isFeatured) === featured;
+
+    const matchesOnSale =
+      onSale === undefined || Boolean(product.isOnSale) === onSale;
+
+    const matchesSearch =
+      !normalizedSearch ||
+      product.name.toLowerCase().includes(normalizedSearch) ||
+      product.description.toLowerCase().includes(normalizedSearch) ||
+      (product.brand?.toLowerCase().includes(normalizedSearch) ?? false);
+
+    return matchesCategory && matchesFeatured && matchesOnSale && matchesSearch;
   });
 }
 
-export async function getProducts(filters: ProductFilters = {}): Promise<Product[]> {
-  if (useMockData) return filterMockProducts(filters);
-
-  const products = await get<ProductDto[]>(`/products${toQueryString(filters)}`);
-  return products.map(mapProduct);
-}
-
 export async function getProductById(id: ProductId): Promise<Product | null> {
-  if (useMockData) {
-    return mockProducts.find((product) => product.id === id) ?? null;
-  }
-
-  const product = await get<ProductDto>(`/products/${encodeURIComponent(id)}`);
-  return mapProduct(product);
+  const found = getStoredProducts().find((product) => product.id === id);
+  return found ?? null;
 }
 
-export function getFeaturedProducts(): Promise<Product[]> {
-  return getProducts({ featured: true });
+export function createProduct(payload: Omit<Product, "id">): Product {
+  const id = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const created: Product = {
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Negro"],
+    ...payload,
+    id,
+  };
+
+  const deletedIds = readIds(DELETED_KEY);
+  deletedIds.delete(id);
+  writeIds(DELETED_KEY, deletedIds);
+
+  const current = getStoredProducts();
+  const nextMap = new Map(current.map((p) => [p.id, p]));
+  nextMap.set(created.id, created);
+  writeStoredMap(nextMap);
+
+  return created;
 }
 
-export function getProductsByCategory(category: string): Promise<Product[]> {
-  return getProducts({ category });
+export function updateProduct(updated: Product): Product {
+  const deletedIds = readIds(DELETED_KEY);
+  deletedIds.delete(updated.id);
+  writeIds(DELETED_KEY, deletedIds);
+
+  const current = getStoredProducts();
+  const nextMap = new Map(current.map((p) => [p.id, p]));
+  nextMap.set(updated.id, updated);
+  writeStoredMap(nextMap);
+
+  return updated;
 }
 
-export function searchProducts(search: string): Promise<Product[]> {
-  return getProducts({ search });
+export function deleteProduct(productId: ProductId): void {
+  const deletedIds = readIds(DELETED_KEY);
+  deletedIds.add(productId);
+  writeIds(DELETED_KEY, deletedIds);
+
+  const storedMap = readStoredMap();
+  storedMap.delete(productId);
+  writeStoredMap(storedMap);
 }
 
-export function getProductsOnSale(): Promise<Product[]> {
-  return getProducts({ onSale: true });
+export function resetCatalogToDefault(): Product[] {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(DELETED_KEY);
+  return getStoredProducts();
 }

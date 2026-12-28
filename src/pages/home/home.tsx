@@ -190,7 +190,11 @@ function Home() {
                   ? "sm:col-span-7 sm:row-span-2 sm:min-h-[476px]"
                   : "sm:col-span-5 sm:min-h-[230px]"
               }`}
-              href="#tienda"
+              href={
+                item.name === "MUJER" || item.name === "ACCESORIOS"
+                  ? "/pages/error404"
+                  : "#tienda"
+              }
               key={item.name}
             >
               <img

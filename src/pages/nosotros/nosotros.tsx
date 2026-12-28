@@ -1,110 +1,201 @@
+import PageShell from "../../components/PageShell/PageShell";
+
 const integrantes = [
-  { id: 1, nombre: 'Integrante 1' },
-  { id: 2, nombre: 'Integrante 2' },
-  { id: 3, nombre: 'Integrante 3' },
-  { id: 4, nombre: 'Integrante 4' },
-  { id: 5, nombre: 'Integrante 5' },
-]
+  {
+    id: 1,
+    nombre: "Giuliano Garcia",
+    foto: "https://avatars.githubusercontent.com/u/305927363?v=4", // URL de imagen de GitHub
+  },
+  {
+    id: 2,
+    nombre: "Eric Soto",
+    foto: "https://avatars.githubusercontent.com/u/295853614?v=4", // URL de imagen de GitHub
+  },
+  {
+    id: 3,
+    nombre: "Santiago Montenegro",
+    foto: "https://avatars.githubusercontent.com/u/76122919?v=4", // URL de imagen de GitHub
+  },
+  {
+    id: 4,
+    nombre: "Ruben Dominguez",
+    foto: "https://avatars.githubusercontent.com/u/163949683?v=4", // URL de imagen de GitHub
+  },
+  {
+    id: 5,
+    nombre: "Sofia Quiroga",
+    foto: "https://avatars.githubusercontent.com/u/297913002?v=4", // URL de imagen de GitHub
+  },
+];
 
 function Nosotros() {
   return (
-    <main className="min-h-screen bg-slate-100 text-slate-900">
-      {/* PORTADA */}
-      <section className="bg-slate-950 text-white py-20 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-red-500 uppercase tracking-[0.3em] text-sm mb-4">
-            Nuestra identidad
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Acerca de Nosotros
-          </h1>
-          <p className="max-w-2xl mx-auto text-slate-300 text-lg">
-            Conocé nuestra historia, nuestros valores y al equipo
-            que hace posible este proyecto.
-          </p>
-        </div>
+    <PageShell>
+
+      {/* PRESENTACIÓN */}
+      <section className="mx-auto max-w-7xl px-6 py-20 text-center sm:px-10">
+
+        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-stride-lime">
+          CONOCÉ NUESTRO EQUIPO
+        </p>
+
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+          MÁS ALLÁ DE TUS LÍMITES
+        </h1>
+
+        <div className="mx-auto mt-8 h-px w-24 bg-stride-lime" />
+
+        <p className="mx-auto mt-10 max-w-3xl text-sm leading-7 text-stride-gray sm:text-base">
+          En STEPS creemos que el deporte es mucho más que una actividad
+          física. Es una forma de superarse, descubrir nuevas capacidades
+          y alcanzar objetivos que alguna vez parecieron imposibles.
+          Nuestra propuesta nace de la pasión por el movimiento, la
+          indumentaria deportiva y el deseo de acompañar a cada persona
+          en su propio camino.
+        </p>
+
       </section>
-      {/* INFORMACIÓN DEL EQUIPO */}
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+      {/* NUESTRA IDENTIDAD */}
+      <section className="bg-stride-ink py-20">
+
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 md:grid-cols-2">
+
           <div>
-            <p className="text-red-600 font-semibold uppercase tracking-widest text-sm mb-3">
-              Quiénes somos
+
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-stride-lime">
+              NUESTRA IDENTIDAD
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Más que indumentaria, una forma de vivir el deporte.
+
+            <h2 className="mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Creemos en cada paso del camino.
             </h2>
-            <p className="text-slate-600 leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Somos un equipo comprometido con la calidad, la innovación
-              y la pasión por el deporte. Trabajamos para ofrecer productos
-              que acompañen a cada persona en sus desafíos y objetivos.
+
+            <p className="mb-5 text-sm leading-7 text-stride-gray">
+              STEPS representa el esfuerzo, la constancia y la decisión
+              de avanzar. Entendemos que cada persona tiene sus propios
+              desafíos y que cada pequeño progreso forma parte de una
+              meta mucho más grande.
             </p>
+
+            <p className="text-sm leading-7 text-stride-gray">
+              Buscamos ofrecer productos que acompañen el entrenamiento
+              y la vida cotidiana, combinando comodidad, estilo y
+              funcionalidad. Queremos ser parte de cada paso, desde el
+              primer intento hasta el próximo gran objetivo.
+            </p>
+
           </div>
-          {/* ESPACIO PARA IMAGEN INSTITUCIONAL */}
-          <div className="min-h-72 bg-slate-200 rounded-2xl flex items-center justify-center border-2 border-dashed border-slate-400">
-            <span className="text-slate-500 text-sm">
-              Espacio para imagen de la empresa
-            </span>
+
+          <div className="border border-stride-lime/40 p-10 text-center">
+
+            <h3 className="text-5xl font-black italic tracking-tight">
+              STEPS<span className="text-stride-lime">.</span>
+            </h3>
+
+            <p className="mt-8 text-sm text-stride-gray">
+              No se trata solamente de llegar.
+            </p>
+
+            <p className="mt-2 text-lg font-semibold text-stride-lime">
+              Se trata de seguir avanzando.
+            </p>
+
           </div>
+
         </div>
+
       </section>
-      {/* FRASE DEL EQUIPO */}
-      <section className="bg-slate-900 text-white py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-red-500 uppercase tracking-widest text-sm mb-5">
-            Nuestra filosofía
+
+      {/* EQUIPO */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10">
+
+        <div className="mb-14 text-center">
+
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-stride-lime">
+            QUIÉNES SOMOS
           </p>
-          <blockquote className="text-2xl md:text-3xl font-semibold leading-relaxed">
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            La pasión nos une y el trabajo en equipo nos impulsa."
-          </blockquote>
-          <p className="text-slate-400 mt-6">
-            Una frase que representa a nuestro equipo.
+
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+            NUESTRO EQUIPO
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-stride-gray">
+            Detrás de STEPS hay un equipo que comparte ideas,
+            conocimientos y objetivos para construir un proyecto
+            en constante crecimiento.
           </p>
+
         </div>
-      </section>
-      {/* GALERÍA DE INTEGRANTES */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-red-600 uppercase tracking-widest text-sm mb-3">
-              Nuestro equipo
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Las personas detrás del proyecto
-            </h2>
-            <p className="text-slate-500 mt-4">
-              Conocé a quienes forman parte de nuestro equipo.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {integrantes.map((integrante) => (
-              <article
-                key={integrante.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
-              >
-                {/* ESPACIO PARA FOTO O AVATAR */}
-                <div className="h-64 bg-slate-200 flex items-center justify-center border-b border-slate-300">
-                  <div className="w-28 h-28 rounded-full bg-slate-300 flex items-center justify-center text-5xl">
-                    👤
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          {integrantes.map((integrante) => (
+
+            <article
+              key={integrante.id}
+              className="group overflow-hidden border border-stride-bone/10 bg-stride-ink transition duration-300 hover:-translate-y-1 hover:border-stride-lime/60"
+            >
+
+              {/* FOTOGRAFÍA */}
+              <div className="flex h-64 items-center justify-center overflow-hidden bg-stride-black">
+
+                {integrante.foto ? (
+
+                  <img
+                    src={integrante.foto}
+                    alt={integrante.nombre}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+
+                ) : (
+
+                  <div className="flex h-28 w-28 items-center justify-center rounded-full bg-stride-lime text-3xl font-bold text-stride-black">
+                    {integrante.nombre
+                      .split(" ")
+                      .map((palabra) => palabra[0])
+                      .join("")}
                   </div>
-                </div>
-                <div className="p-5 text-center">
-                  <h3 className="font-bold text-lg">
-                    {integrante.nombre}
-                  </h3>
-                  <p className="text-slate-500 text-sm mt-2">
-                    Integrante del equipo
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+
+                )}
+
+              </div>
+
+              {/* INFORMACIÓN */}
+              <div className="p-6 text-center">
+
+                <h3 className="text-base font-semibold">
+                  {integrante.nombre}
+                </h3>
+
+                <div className="mx-auto mt-4 h-px w-10 bg-stride-lime transition-all duration-300 group-hover:w-20" />
+
+              </div>
+
+            </article>
+
+          ))}
+
         </div>
+
       </section>
-    </main>
-  )
+
+      {/* MENSAJE FINAL */}
+      <section className="bg-stride-lime px-6 py-16 text-center text-stride-black">
+
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          CADA PASO CUENTA.
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-7">
+          El camino hacia tus objetivos comienza con una decisión.
+          Nosotros estamos para acompañarte.
+        </p>
+
+      </section>
+
+    </PageShell>
+  );
 }
 
-export default Nosotros
+export default Nosotros;

@@ -78,10 +78,11 @@ function Navbar() {
     { label: "Tienda", to: "/#tienda" },
     { label: "Categorías", to: "/#categorias" },
     { label: "Ofertas", to: "/#ofertas" },
+    { label: "Nosotros", to: "/nosotros" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-stride-black text-stride-bone">
+    <header className="sticky top-0 z-50 border-b `border-white/[0.8]` bg-stride-black text-stride-bone">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link
           aria-label="STEPS, volver al inicio"
@@ -101,11 +102,10 @@ function Navbar() {
           {navLinks.map((link) => (
             <Link
               aria-current={isActiveLink(link.to) ? "location" : undefined}
-              className={`relative py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-stride-lime after:transition-transform ${
-                isActiveLink(link.to)
-                  ? "text-stride-lime after:scale-x-100"
-                  : "text-stride-gray after:scale-x-0 hover:text-stride-bone hover:after:scale-x-100"
-              }`}
+              className={`relative py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-stride-lime after:transition-transform ${isActiveLink(link.to)
+                ? "text-stride-lime after:scale-x-100"
+                : "text-stride-gray after:scale-x-0 hover:text-stride-bone hover:after:scale-x-100"
+                }`}
               key={link.label}
               to={link.to}
             >
@@ -129,21 +129,32 @@ function Navbar() {
             <Icon name="search" />
           </button>
           <Link
-            aria-label={`Carrito, ${itemCount} ${
-              itemCount === 1 ? "producto" : "productos"
-            }`}
+            aria-label={`Carrito, ${itemCount} ${itemCount === 1 ? "producto" : "productos"
+              }`}
             className="relative inline-flex h-10 w-10 items-center justify-center text-stride-bone transition hover:text-stride-lime"
             to="/carrito"
           >
             <Icon name="bag" />
-            <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-stride-lime px-1 text-[9px] font-bold text-stride-black">
+            <span className="absolute right-0 top-0 flex `h-[17px] min-w-[17px]^` items-center justify-center rounded-full bg-stride-lime px-1 text-[9px] font-bold text-stride-black">
               {itemCount}
             </span>
           </Link>
           <Link
-            aria-label={session ? "Mi cuenta" : "Iniciar sesión"}
+            aria-label={
+              session?.role === "admin"
+                ? "Panel de administración"
+                : session
+                  ? "Mi cuenta"
+                  : "Iniciar sesión"
+            }
             className="hidden h-10 w-10 items-center justify-center text-stride-bone transition hover:text-stride-lime sm:inline-flex"
-            to={session ? "/cuenta" : "/login"}
+            to={
+              session?.role === "admin"
+                ? "/admin"
+                : session
+                  ? "/cuenta"
+                  : "/login"
+            }
           >
             <Icon name="user" />
           </Link>
@@ -165,12 +176,12 @@ function Navbar() {
 
       {searchOpen && (
         <form
-          className="interface-reveal border-t border-white/[0.08] bg-stride-black px-5 py-4 sm:px-8 lg:px-12"
+          className="interface-reveal border-t ` border-white/[0.08]` bg-stride-black px-5 py-4 sm:px-8 lg:px-12"
           id="store-search-panel"
           onSubmit={handleSearch}
           role="search"
         >
-          <div className="mx-auto flex max-w-[1440px] items-center gap-4">
+          <div className="mx-auto flex `max-w-[1440px]` items-center gap-4">
             <label className="sr-only" htmlFor="store-search">
               Buscar productos
             </label>
@@ -196,15 +207,14 @@ function Navbar() {
       {mobileMenuOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="interface-reveal border-t border-white/[0.08] bg-stride-black px-6 py-3 md:hidden"
+          className="interface-reveal border-t ` border-white/[0.08]` bg-stride-black px-6 py-3 md:hidden"
           id="mobile-navigation"
         >
           {navLinks.map((link) => (
             <Link
               aria-current={isActiveLink(link.to) ? "location" : undefined}
-              className={`block border-b border-white/[0.07] py-4 text-xs font-semibold uppercase tracking-[0.18em] last:border-0 ${
-                isActiveLink(link.to) ? "text-stride-lime" : "text-stride-bone"
-              }`}
+              className={`block border-b border-white/[0.07] py-4 text-xs font-semibold uppercase tracking-[0.18em] last:border-0 ${isActiveLink(link.to) ? "text-stride-lime" : "text-stride-bone"
+                }`}
               key={link.label}
               onClick={() => setMobileMenuOpen(false)}
               to={link.to}
@@ -215,9 +225,15 @@ function Navbar() {
           <Link
             className="flex items-center gap-3 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-stride-lime sm:hidden"
             onClick={() => setMobileMenuOpen(false)}
-            to={session ? "/cuenta" : "/login"}
+            to={
+              session?.role === "admin"
+                ? "/admin"
+                : session
+                  ? "/cuenta"
+                  : "/login"
+            }
           >
-            <Icon name="user" /> {session ? "Mi cuenta" : "Iniciar sesión"}
+            <Icon name="user" /> {session?.role === "admin" ? "Administración" : session ? "Mi cuenta" : "Iniciar sesión"}
           </Link>
         </nav>
       )}

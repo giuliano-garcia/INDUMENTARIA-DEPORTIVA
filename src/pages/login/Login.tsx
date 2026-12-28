@@ -88,7 +88,7 @@ function Login() {
       }
 
       saveSession(result.user, rememberMe);
-      navigate("/", { replace: true });
+      navigate(result.user.role === "admin" ? "/admin" : "/", { replace: true });
     } catch (error) {
       setFormMessageType("error");
       setFormMessage(
@@ -131,11 +131,36 @@ function Login() {
               moverte hacia lo que sigue.
             </p>
           </div>
-
-          <div className="flex items-center justify-between border-t border-stride-bone/20 pt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-stride-bone/60">
+          
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stride-bone/20 pt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-stride-bone/60">
             <span>MÁS ALLÁ DE TUS LÍMITES.</span>
-            <span>STEPS® — 2026</span>
+
+            <div className="flex items-center gap-5">
+              <span>STEPS® — 2026</span>
+
+              <Link
+                to="/"
+                aria-label="Volver al inicio"
+                className="group inline-flex min-h-10 items-center gap-2 border border-stride-lime/60 px-4 text-[9px] font-bold tracking-[0.16em] text-stride-lime transition duration-200 hover:bg-stride-lime hover:text-stride-black active:scale-[0.98]"
+              >
+                VOLVER A INICIO
+
+                <svg
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M19 12H5m6 6-6-6 6-6" />
+                </svg>
+              </Link>
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -331,6 +356,15 @@ function Login() {
               </svg>
             </button>
           </form>
+{/* 
+          <div className="mt-8 border border-white/10 bg-stride-dark/60 p-4">
+            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-stride-lime">Accesos de demostración</p>
+            <p className="mt-3 text-[11px] text-stride-gray">Administrador: <span className="text-stride-bone">admin@steps.com</span></p>
+            <p className="mt-1 text-[11px] text-stride-gray">Contraseña: <span className="text-stride-bone">Admin123!</span></p>
+            <div className="my-3 border-t border-white/10" />
+            <p className="text-[11px] text-stride-gray">Cliente: <span className="text-stride-bone">cliente@steps.com</span></p>
+            <p className="mt-1 text-[11px] text-stride-gray">Contraseña: <span className="text-stride-bone">Cliente123!</span></p>
+          </div> */}
 
           <p className="mt-7 text-center text-xs text-stride-gray">
             ¿Todavía no tenés cuenta?{" "}

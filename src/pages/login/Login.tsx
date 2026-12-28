@@ -131,11 +131,36 @@ function Login() {
               moverte hacia lo que sigue.
             </p>
           </div>
-
-          <div className="flex items-center justify-between border-t border-stride-bone/20 pt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-stride-bone/60">
+          
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stride-bone/20 pt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-stride-bone/60">
             <span>MÁS ALLÁ DE TUS LÍMITES.</span>
-            <span>STEPS® — 2026</span>
+
+            <div className="flex items-center gap-5">
+              <span>STEPS® — 2026</span>
+
+              <Link
+                to="/"
+                aria-label="Volver al inicio"
+                className="group inline-flex min-h-10 items-center gap-2 border border-stride-lime/60 px-4 text-[9px] font-bold tracking-[0.16em] text-stride-lime transition duration-200 hover:bg-stride-lime hover:text-stride-black active:scale-[0.98]"
+              >
+                VOLVER A INICIO
+
+                <svg
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M19 12H5m6 6-6-6 6-6" />
+                </svg>
+              </Link>
+            </div>
           </div>
+
         </div>
       </section>
 
